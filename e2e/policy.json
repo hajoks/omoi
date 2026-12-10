@@ -1,0 +1,10 @@
+{
+	"tunnels": [],
+	"routes": {
+		"echo": {
+			"upstream": "http://host.docker.internal:39213/echo",
+			"headers": { "authorization": "Bearer ${GITHUB_TOKEN}" },
+			"label": "internal"
+		}
+	}
+}

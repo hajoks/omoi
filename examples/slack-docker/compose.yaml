@@ -1,0 +1,27 @@
+# The egress gateway and the network sandboxes live on. Run the control plane on the
+# host with `pnpm start`; it starts one container per session.
+services:
+  gateway:
+    image: node:26-slim
+    working_dir: /app
+    volumes:
+      # The repository root, so that the gateway runs straight from the workspace.
+      - ../..:/app:ro
+    command: ["node", "packages/egress/src/bin.ts"]
+    environment:
+      OMOI_EGRESS_SECRET: ${OMOI_EGRESS_SECRET:?}
+      OMOI_EGRESS_POLICY: /app/examples/slack-docker/${OMOI_EGRESS_POLICY:-policy.example.json}
+      OMOI_CONTROL_URL: http://host.docker.internal:${PORT:-3000}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_BASIC_AUTH: ${GITHUB_BASIC_AUTH:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    networks:
+      - sandbox
+      - default
+
+networks:
+  # Internal: a container on it has no route out. The gateway is its only neighbour.
+  sandbox:
+    name: ${OMOI_SANDBOX_NETWORK:-omoi-sandbox}
+    internal: true

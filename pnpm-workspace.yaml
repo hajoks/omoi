@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+  - "examples/*"
+  - "e2e"
+allowBuilds:
+  protobufjs: false
+# vite / vitest を Vite+ が同梱する版に揃える(値は `vp toolchain vite-plus-core` / `vp toolchain vitest` の出力)。
+overrides:
+  "vite@*": npm:@voidzero-dev/vite-plus-core@8.4.0
+  "vitest@*": 5.1.2

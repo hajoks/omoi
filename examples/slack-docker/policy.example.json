@@ -1,0 +1,19 @@
+{
+	"tunnels": [
+		{ "host": "registry.npmjs.org" },
+		{ "host": "pypi.org" },
+		{ "host": "files.pythonhosted.org" }
+	],
+	"routes": {
+		"github": {
+			"upstream": "https://github.com",
+			"headers": { "authorization": "Basic ${GITHUB_BASIC_AUTH}" },
+			"label": "internal"
+		},
+		"github-api": {
+			"upstream": "https://api.github.com",
+			"headers": { "authorization": "Bearer ${GITHUB_TOKEN}" },
+			"label": "internal"
+		}
+	}
+}
