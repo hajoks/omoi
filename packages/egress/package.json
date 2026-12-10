@@ -2,6 +2,7 @@
 	"name": "@omoi/egress",
 	"version": "0.0.0",
 	"private": true,
+	"license": "MIT",
 	"bin": {
 		"omoi-gateway": "./src/bin.ts"
 	},

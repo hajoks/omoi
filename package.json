@@ -1,6 +1,7 @@
 {
 	"name": "omoi",
 	"private": true,
+	"license": "MIT",
 	"type": "module",
 	"scripts": {
 		"check": "vp check",

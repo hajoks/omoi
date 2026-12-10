@@ -120,3 +120,7 @@ Not built yet: other ingresses (GitLab, GitHub), other hands (Kubernetes, AgentC
 context compaction, steering a run that is already in progress, and cleaning up the
 workspaces of finished sessions (`destroy` exists on the Docker hands, nothing calls
 it).
+
+## License
+
+MIT
